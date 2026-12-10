@@ -1,0 +1,9 @@
+# The study's Rust: one cargo workspace. `numerics` comes with every study; add the study's own crates beside it,
+# each a member below. Tests carry their falsifier and pre-run block in their docstrings (.claude/rules/falsifier.md).
+[workspace]
+resolver = "3"
+members = ["crates/numerics", "crates/lean_kit"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"

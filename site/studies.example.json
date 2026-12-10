@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "my-study",
+    "title": "The study's title, as it is shown",
+    "folder": "~/Documents/Research/my-study",
+    "repo": "your-github-name/my-study",
+    "ref": "v1.0",
+    "shown": true,
+    "repoPublic": true,
+    "papers": ["first-paper"],
+    "leaveOut": []
+  }
+]

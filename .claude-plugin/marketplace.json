@@ -1,0 +1,14 @@
+{
+  "name": "researcher",
+  "owner": {
+    "name": "clifford j heenan"
+  },
+  "description": "Researcher: a research discipline for Claude Code, with Rust and Lean when a study needs numbers or proofs.",
+  "plugins": [
+    {
+      "name": "researcher",
+      "source": "./plugins/researcher",
+      "description": "Research with Claude Code: claims checked against a derivation, a run or a proof; sources located; results attacked before they are filed; Rust and Lean when a study needs numbers or proofs; state kept across sessions."
+    }
+  ]
+}

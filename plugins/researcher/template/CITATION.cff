@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "(the study's title)"
+type: software
+authors:
+  - family-names: "(family name)"
+    given-names: "(given names)"
+    orcid: "https://orcid.org/(ORCID iD)"
+license:
+  - MIT
+  - CC-BY-4.0

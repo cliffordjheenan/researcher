@@ -1,0 +1,5 @@
+/* Tailwind, the kit's theme, and the kit's files for Tailwind to read (it skips node_modules). The @source path runs
+   from this file to the kit. Your own colours and font go after the kit's theme, so they win. */
+@import "tailwindcss";
+@import "thriftyui/theme.css";
+@source "../node_modules/thriftyui/dist";

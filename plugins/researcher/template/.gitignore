@@ -1,0 +1,14 @@
+node_modules
+target
+.DS_Store
+.env
+.env.*
+!.env.example
+sources/**/*.pdf
+sources/**/*.epub
+sources/**/*.djvu
+data/private/
+_build/
+.lake/
+__pycache__/
+.venv/

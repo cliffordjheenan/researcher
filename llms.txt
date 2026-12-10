@@ -1,0 +1,62 @@
+# Researcher
+
+> A research discipline for Claude Code, delivered as one plugin, `researcher`. A study made with it works under rules
+> that hold every claim to evidence -- a derivation written out, a run whose output was read, a Lean proof, or a source
+> with its locator -- and keeps its state in files across sessions. When a study needs numbers or proofs it gets a Rust
+> workspace and a Lean 4 project with Mathlib. Every file is written for a model first and a person second; papers are
+> written for a human expert and point into the files.
+
+Notes for a model working in a study:
+
+- The plugin's rules load at every session start (`plugins/researcher/rules/core.md`). The study's own rules are in
+  its `.claude/rules/` and load when their files are touched.
+- A claim's status is one of: stated, derived, computed, proved, refuted, retracted (`claims.md`). A computed or proved
+  claim counts only after the user has accepted its statement in plain words.
+- "proved" means: Lean compiles it with no `sorry`; `#print axioms` shows only propext, Classical.choice, Quot.sound;
+  its statement is compared where a reference statement exists; the user has accepted the statement.
+- Prior work is consulted at draft time, not mid-work for direction. Every reference is resolved against its DOI or
+  arXiv record before a draft leaves.
+- Agent recollection is not a source. What changes over time is looked up.
+
+## Start here
+
+- [README](README.md): what it is, how to install, what a study works by.
+- [Advisory](plugins/researcher/template/ADVISORY.md): what this cannot do. Read before relying on any output.
+- [Core rules](plugins/researcher/rules/core.md): honesty, the two checks, the six steps, three layers, filing, conduct.
+
+## A study's own rules
+
+- [falsifier](plugins/researcher/template/.claude/rules/falsifier.md): building a test's falsifier; the pre-run block.
+- [code](plugins/researcher/template/.claude/rules/code.md): Rust for everything computed; running; what a test is.
+- [lean](plugins/researcher/template/.claude/rules/lean.md): writing a statement; what "proved" means here.
+- [paper](plugins/researcher/template/.claude/rules/paper.md): honesty verbs, citation, disclosure, attribution.
+- [ideas](plugins/researcher/template/.claude/rules/ideas.md): an idea recorded verbatim before a frame is chosen.
+
+## Skills
+
+- [init](plugins/researcher/skills/init/SKILL.md): start a study.
+- [claims](plugins/researcher/skills/claims/SKILL.md): the claims register.
+- [attack](plugins/researcher/skills/attack/SKILL.md): attack a result before it is filed.
+- [numbers](plugins/researcher/skills/numbers/SKILL.md): a computation with its falsifier.
+- [proofs](plugins/researcher/skills/proofs/SKILL.md): an argument written out; a step pinned in Lean.
+- [sources](plugins/researcher/skills/sources/SKILL.md): finding, reading, citing and recording sources.
+- [literature](plugins/researcher/skills/literature/SKILL.md): the draft-time pass.
+- [references](plugins/researcher/skills/references/SKILL.md): every reference resolved before a draft leaves.
+- [publish](plugins/researcher/skills/publish/SKILL.md): the paper, its figures, its disclosure.
+- [models](plugins/researcher/skills/models/SKILL.md): an interactive model, one page shown in the window.
+- [outlet](plugins/researcher/skills/outlet/SKILL.md): a writing skill for one publication.
+- [ideas](plugins/researcher/skills/ideas/SKILL.md), [study](plugins/researcher/skills/study/SKILL.md),
+  [people](plugins/researcher/skills/people/SKILL.md),
+  [session-close](plugins/researcher/skills/session-close/SKILL.md),
+  [macmillan](plugins/researcher/skills/macmillan/SKILL.md).
+
+## Optional
+
+- [The study template](plugins/researcher/template/CLAUDE.md): what a new study holds and where each thing goes.
+- [The numerics crate](plugins/researcher/template/compute/crates/numerics/Cargo.toml): integrators and root finding
+  with convergence-order tests.
+- [The Lean project](plugins/researcher/template/compute/lean/lakefile.toml): pinned Lean and Mathlib, with a worked
+  example.
+- [The studies site](site/README.md): a website showing published studies, read from each study's GitHub release;
+  set in `site/studies.json`. It copies only a study's public files: papers, code, run logs, derived data, claims,
+  reviews; never its ideas, sources, handoff or journals (`site/scripts/studies.mjs`, `isPublic`).

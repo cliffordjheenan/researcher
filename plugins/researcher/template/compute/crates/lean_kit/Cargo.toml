@@ -1,0 +1,12 @@
+# Builds the two folders a study hands to readers of its Lean: a blind folder for checking that the statements say
+# what the claims say, and a replay folder for anyone to rebuild the proofs and print their axioms
+# (.claude/rules/lean.md, "The statement check" and "Public replay").
+[package]
+name = "lean_kit"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1.0.154"
+sha2 = "0.11.2"
