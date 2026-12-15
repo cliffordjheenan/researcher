@@ -10,6 +10,12 @@ rust-version = "1.90"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+# Not "researcher": the plugin is copied into the build as a folder of that name (tauri.conf.json, bundle.resources), where the program would go, and
+# then nothing could be built from the start (seen 2026-12-15: "failed to remove file ... Operation not permitted").
+[[bin]]
+name = "researcher-app"
+path = "src/main.rs"
+
 [lib]
 name = "researcher_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
