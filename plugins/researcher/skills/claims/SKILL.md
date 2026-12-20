@@ -20,6 +20,8 @@ the project's state"; what worked kept a graph of statements, each with a natura
 - Evidence: where -- a derivation (file, section), a run (runs/ entry), a Lean theorem (file, name), an argument
 - Statement accepted: <date> by the user, in these words: "<the plain statement they read>" -- or "not yet"
 - Notes: what would refute it; what it could not accommodate; scope
+- Gate: for a claim about a physical system, the `physics-checks` gate item by item; otherwise n/a
+- Scope: for a proved claim, what Lean covers (file, theorem names); what is cited and not formalised; what is modelling
 ```
 
 Ids are never reused. An entry is never deleted: a claim that fails is `refuted` with what refuted it; one withdrawn
@@ -35,6 +37,11 @@ is `retracted` with why. Both are results.
 | proved | Lean: compiles with no `sorry`, `#print axioms` shows only the standard three, the statement compared where a reference exists (the study's `.claude/rules/lean.md`) |
 | refuted | the run, counterexample or argument that refuted it |
 | retracted | why it was withdrawn |
+
+A proved claim with anything load-bearing outside Lean -- a cited theorem not formalised, a modelling step -- is
+reported as "proved (Lean core)" with its Scope, never "proved" alone. A claim about a physical system passes the
+`physics-checks` gate before `computed` and climbs its ladder (stated, derived, computed, physics-checked, proved
+(Lean core), proved, reviewed).
 
 A claim is only as settled as the least settled claim it rests on: a claim resting on a `stated` one is reported with
 that dependency named, never as settled.

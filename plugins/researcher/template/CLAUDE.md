@@ -63,7 +63,8 @@ GitHub, Zenodo, a site -- takes this list.
   `references` skills).
 - `sources/` -- everything read: `references.bib`, every source's full details, once; each source held or read in
   `<field>/<authors>/<work>/`, its file (never published) and its `notes.md`, written when a claim first rests on it;
-  a recorded search in `searches/<question>.md`; a venue's policy on AI in `ai-policy.md`.
+  a recorded search in `searches/<question>.md`; a venue's policy on AI in `ai-policy.md`; the labs' new results,
+  checked at every session start, in `frontier.md`.
 - `models/<name>/` -- an interactive model, one page (`index.html`) shown in the window, reading the study's data or
   results; a paper's figures are made separately, in the paper's folder.
 - `data/` -- `raw/` is never edited; `derived/` is made by code; `private/` is anything about identifiable people and

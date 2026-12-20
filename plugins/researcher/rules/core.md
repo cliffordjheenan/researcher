@@ -145,6 +145,14 @@ substitute "complete," "done," "proven."
 A described run is not a run. A test that compiles is not a test that ran. When the user runs it, the agent reads the
 output before speaking about the result.
 
+### Physics claims
+
+A claim about a physical system has two gaps to close: proof against statement, and statement against system. It
+passes the `physics-checks` gate (regime card, units, limits, symmetries, convergence, an independent route, data,
+controls) before it is filed as computed, and carries a scope line once proved: what Lean covers, what is cited,
+what is modelling. "Solved" is said of a physics problem only when every load-bearing step is in Lean, the statement
+was compared and accepted, and the closest papers were opened and read.
+
 ### Method before artifact
 
 Numerical scheme, step size, detection rule, fit window, falsifier threshold: declared in writing before the run,
@@ -383,3 +391,21 @@ Where a study stands is written down at the end of each session and read at the 
 The plugin puts the handoff, the leads board and the last journal entry in front of the agent at each start; the agent
 states the current state in one or two sentences -- the top lead and its next test, the last result -- and waits. At the end, the `session-close` skill files the entry and rewrites the handoff. Every
 `cargo` and `lake` run is logged whole in `runs/` by a hook, so "the output was seen" stays checkable later.
+
+### The frontier check, every session
+
+The labs publish mathematics and physics faster than any one study can follow, so every session begins, before any
+other work, by checking their own repositories and pages for what is new since the last check:
+
+- OpenAI: github.com/openai/math -- its commit log (`gh api repos/openai/math/commits`), `history.md`, and for each new
+  family its `lean/docs/<family>.md`, which says what Lean covers.
+- Anthropic: anthropic.com/research, and the preprints it links (hexagonmath.org).
+- Google DeepMind: deepmind.google's research pages and its formal-papers repository.
+- Any verification page a listed result points to (a kernel check, a comparator run).
+
+Each new result goes into `sources/frontier.md`, dated: the lab, the claim in its own words, what its formal check
+covers by its own scope document, and the locator; a source that could not be reached is written down as such, with
+the date. A result that bears on a lead goes onto the board the same session. A lab's checked result is used as a
+premise, tagged where it is used ("premise: <lab>, <date>, Lean-checked" or "not formalized"), so a withdrawal finds
+everything that rested on it. The study's own question is then checked against the new entries: a result that
+already settles it, or one of its leads, is said first.

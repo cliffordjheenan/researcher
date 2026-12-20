@@ -1,6 +1,6 @@
 # Researcher
 
-A research tool for Claude Code, built to find new results. Install one plugin, start a study, and Claude aims at an
+A tool for doing research with Claude Code. Install one plugin, start a study, and Claude aims at an
 open problem worth solving, generates many routes to it, screens them cheaply, goes deep on the ones that survive, and
 sends bold claims through Lean. Every result then passes a strict gate before it is claimed: every claim checked against a derivation written out, a run whose output was read, or a proof; every
 outside value located; every result attacked before it is filed. When a study needs numbers or proofs, it gets a Rust

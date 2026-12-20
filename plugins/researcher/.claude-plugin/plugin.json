@@ -1,7 +1,7 @@
 {
   "name": "researcher",
-  "version": "0.3.3",
-  "description": "A research tool for Claude Code, built to find new results: a target chosen from what is open, many routes screened cheaply, deep leads pursued with Lean as the filter; then every result held to evidence -- a derivation, a run or a proof -- and attacked before it is filed. State kept in a handoff, a leads board and a journal across sessions.",
+  "version": "0.3.4",
+  "description": "A tool for doing research with Claude Code: a target chosen from what is open, many routes screened cheaply, deep leads pursued with Lean as the filter; then every result held to evidence -- a derivation, a run or a proof -- and attacked before it is filed. State kept in a handoff, a leads board and a journal across sessions.",
   "author": {
     "name": "clifford j heenan"
   },
